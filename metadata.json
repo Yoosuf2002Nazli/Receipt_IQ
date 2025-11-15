@@ -1,0 +1,7 @@
+{
+  "name": "Smart Receipt Analyzer",
+  "description": "A modern, multi-tab application to scan, store, and analyze your receipts with financial reports and budgeting tools.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
