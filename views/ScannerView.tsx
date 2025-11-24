@@ -7,13 +7,14 @@ import { useAppContext } from '../context/AppContext';
 import EditAndSaveForm from '../components/scanner/EditAndSaveForm';
 import { CameraIcon, XCircleIcon } from '../components/icons';
 import CameraCapture from '../components/camera/CameraCapture';
+import hash from 'object-hash';
 
 interface ScannerViewProps {
     setActiveTab: (tab: Tab) => void;
 }
 
 const ScannerView: React.FC<ScannerViewProps> = ({ setActiveTab }) => {
-  const { addReceipt } = useAppContext();
+  const { addReceipt, receipts } = useAppContext();
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
   const [pendingReceipt, setPendingReceipt] = useState<Omit<Receipt, 'id' | 'type' | 'imageDataUrl'> | null>(null);
@@ -31,9 +32,14 @@ const ScannerView: React.FC<ScannerViewProps> = ({ setActiveTab }) => {
 
   const handleImageUpload = useCallback((file: File, dataUrl: string) => {
     resetState();
+    const imageHash = hash(dataUrl);
+    if (receipts.some(r => r.id === imageHash)) {
+        setError("This receipt has already been uploaded.");
+        return;
+    }
     setImageFile(file);
     setImageDataUrl(dataUrl);
-  }, []);
+  }, [receipts]);
 
   const handleAnalyze = useCallback(async () => {
     if (!imageFile) {
@@ -58,9 +64,10 @@ const ScannerView: React.FC<ScannerViewProps> = ({ setActiveTab }) => {
 
   const handleSave = (updatedReceipt: Omit<Receipt, 'id' | 'imageDataUrl'>) => {
     if (updatedReceipt && imageDataUrl) {
+      const imageHash = hash(imageDataUrl);
       addReceipt({
         ...updatedReceipt,
-        id: new Date().toISOString() + Math.random(),
+        id: imageHash,
         imageDataUrl: imageDataUrl,
       });
       resetState();

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useThemeContext } from '../../context/ThemeContext';
-import { SunIcon, MoonIcon, GithubIcon } from '../icons';
+import { SunIcon, MoonIcon } from '../icons';
 
 const Header: React.FC = () => {
     const { theme, toggleTheme } = useThemeContext();
@@ -11,15 +11,12 @@ const Header: React.FC = () => {
                 Smart Receipt Analyzer
             </h1>
             <div className="flex items-center gap-4">
-                 <a href="https://github.com/google/generative-ai-docs/tree/main/demos/palm/web/image-analyzer-react" target="_blank" rel="noopener noreferrer" className="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition-colors">
-                    <GithubIcon className="w-6 h-6" />
-                </a>
                 <button
                     onClick={toggleTheme}
                     className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
                     aria-label="Toggle theme"
                 >
-                    {theme === 'light' ? <MoonIcon className="w-6 h-6" /> : <SunIcon className="w-6 h-6" />}
+                    {theme === 'light' ? <SunIcon className="w-6 h-6" /> : <MoonIcon className="w-6 h-6" />}
                 </button>
             </div>
         </header>

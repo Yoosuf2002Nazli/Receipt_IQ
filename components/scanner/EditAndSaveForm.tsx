@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Receipt, Category } from '../../types';
 import { TrashIcon } from '../icons';
 
@@ -10,6 +10,10 @@ interface EditAndSaveFormProps {
 
 const EditAndSaveForm: React.FC<EditAndSaveFormProps> = ({ receipt, onSave, onDiscard }) => {
   const [editableReceipt, setEditableReceipt] = useState(receipt);
+
+  const calculatedTotal = useMemo(() => {
+    return editableReceipt.items.reduce((acc, item) => acc + (parseFloat(item.price) || 0), 0).toFixed(2);
+  }, [editableReceipt.items]);
 
   const handleFieldChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -35,7 +39,7 @@ const EditAndSaveForm: React.FC<EditAndSaveFormProps> = ({ receipt, onSave, onDi
   };
 
   const handleSaveClick = (type: 'income' | 'expense') => {
-      onSave({ ...editableReceipt, type });
+      onSave({ ...editableReceipt, total: calculatedTotal, type });
   }
 
   return (
@@ -64,7 +68,7 @@ const EditAndSaveForm: React.FC<EditAndSaveFormProps> = ({ receipt, onSave, onDi
                 <label htmlFor="total" className="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Total</label>
                 <input
                     type="text" id="total" name="total"
-                    value={editableReceipt.total} onChange={handleFieldChange}
+                    value={calculatedTotal} readOnly
                     className="w-full p-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
                 />
             </div>
