@@ -55,8 +55,12 @@ const ScannerView: React.FC<ScannerViewProps> = ({ setActiveTab }) => {
       const result = await analyzeReceipt(imageFile);
       setPendingReceipt(result);
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred.';
-      setError(`Analysis failed: ${errorMessage}`);
+      if (err instanceof Error && err.message === "UNCLEAR_RECEIPT") {
+        setError("The uploaded receipt image is unclear. Please try again with a clearer image.");
+      } else {
+        const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred.';
+        setError(`Analysis failed: ${errorMessage}`);
+      }
     } finally {
       setIsLoading(false);
     }
