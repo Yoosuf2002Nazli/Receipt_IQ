@@ -20,7 +20,7 @@ export const TrashIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 
 export const DocumentScannerIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h14.25c.621 0 1.125-.504 1.125-1.125V9.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v6.375c0 .621.504 1.125 1.125 1.125zM6 16.5h.008v.008H6v-.008zm.75 0h.008v.008H6.75v-.008zm.75 0h.008v.008H7.5v-.008zm.75 0h.008v.008H8.25v-.008zm5.25-12v1.5c0 .621.504 1.125 1.125 1.125h1.5v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 0 0-3.375-3.375V5.25a3.375 3.375 0 0 0-3.375-3.375h-1.5A3.375 3.375 0 0 0 9 5.25v1.5c0 .621-.504 1.125-1.125 1.125h-1.5c-.621 0-1.125-.504-1.125-1.125v-1.5A3.375 3.375 0 0 0 1.875 9H.75A.75.75 0 0 1 0 8.25V6.75a.75.75 0 0 1 .75-.75h1.5a3.375 3.375 0 0 1 3.375 3.375Z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h14.25c.621 0 1.125-.504 1.125-1.125V9.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125-1.125v6.375c0 .621.504 1.125 1.125 1.125zM6 16.5h.008v.008H6v-.008zm.75 0h.008v.008H6.75v-.008zm.75 0h.008v.008H7.5v-.008zm.75 0h.008v.008H8.25v-.008zm5.25-12v1.5c0 .621.504 1.125 1.125 1.125h1.5v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 0 0-3.375-3.375V5.25a3.375 3.375 0 0 0-3.375-3.375h-1.5A3.375 3.375 0 0 0 9 5.25v1.5c0 .621-.504 1.125-1.125 1.125h-1.5c-.621 0-1.125-.504-1.125-1.125v-1.5A3.375 3.375 0 0 0 1.875 9H.75A.75.75 0 0 1 0 8.25V6.75a.75.75 0 0 1 .75-.75h1.5a3.375 3.375 0 0 1 3.375 3.375Z" />
     </svg>
 );
 
@@ -76,5 +76,11 @@ export const XCircleIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 export const WifiOffIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.879 9.879a4.5 4.5 0 0 1 6.364 0m-6.364 0a4.5 4.5 0 0 0 0 6.364m6.364-6.364a4.5 4.5 0 0 0 0 6.364m-6.364-6.364L12 12m0 0a4.5 4.5 0 0 1-6.364 0m6.364 0a4.5 4.5 0 0 0-6.364 0" />
+    </svg>
+);
+
+export const PencilIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
     </svg>
 );
