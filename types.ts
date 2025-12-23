@@ -9,6 +9,12 @@ export enum Category {
   Other = "Other",
 }
 
+export enum ReceiptType {
+  Grocery = "Grocery",
+  Transport = "Transport",
+  General = "General"
+}
+
 export interface Receipt {
   id: string;
   storeName: string;
@@ -20,6 +26,8 @@ export interface Receipt {
   }[];
   type: 'income' | 'expense';
   category: Category;
+  receiptType: ReceiptType;
+  itemCount: number;
   imageDataUrl: string; // To store the image for gallery view
   calculatedTotal: string;
   totalMismatch: boolean;

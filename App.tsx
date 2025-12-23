@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import Header from './components/layout/Header';
 import Tabs from './components/layout/Tabs';
-import ScannerView from './views/ScannerView';
-import GalleryView from './views/GalleryView';
-import ReportsView from './views/ReportsView';
+import ScannerView from './src/views/ScannerView';
+import GalleryView from './src/views/GalleryView';
+import ReportsView from './src/views/ReportsView';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 
 export type Tab = 'scanner' | 'gallery' | 'reports';
@@ -14,18 +14,18 @@ export default function App(): React.ReactElement {
 
   const renderContent = () => {
     if (!isOnline && (activeTab === 'scanner' || activeTab === 'reports')) {
-        setActiveTab('gallery');
+      setActiveTab('gallery');
     }
-    
+
     switch (activeTab) {
       case 'scanner':
-        return isOnline ? <ScannerView setActiveTab={setActiveTab} /> : <OfflineView componentName="Scanner"/>;
+        return isOnline ? <ScannerView setActiveTab={setActiveTab} /> : <OfflineView componentName="Scanner" />;
       case 'gallery':
         return <GalleryView setActiveTab={setActiveTab} />;
       case 'reports':
-        return isOnline ? <ReportsView /> : <OfflineView componentName="Reports"/>;
+        return isOnline ? <ReportsView /> : <OfflineView componentName="Reports" />;
       default:
-        return isOnline ? <ScannerView setActiveTab={setActiveTab} />: <OfflineView componentName="Scanner"/>;
+        return isOnline ? <ScannerView setActiveTab={setActiveTab} /> : <OfflineView componentName="Scanner" />;
     }
   };
 
@@ -40,11 +40,11 @@ export default function App(): React.ReactElement {
   );
 }
 
-const OfflineView = ({componentName}: {componentName: string}) => {
-    return (
-        <div className="flex flex-col items-center justify-center h-full text-center">
-            <h2 className="text-2xl font-bold mb-4">You are offline</h2>
-            <p className="text-lg">The {componentName} is not available offline. Please connect to the internet to use this feature.</p>
-        </div>
-    )
+const OfflineView = ({ componentName }: { componentName: string }) => {
+  return (
+    <div className="flex flex-col items-center justify-center h-full text-center">
+      <h2 className="text-2xl font-bold mb-4">You are offline</h2>
+      <p className="text-lg">The {componentName} is not available offline. Please connect to the internet to use this feature.</p>
+    </div>
+  )
 }
