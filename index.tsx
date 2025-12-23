@@ -1,9 +1,24 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import Login from './components/Login';
 import { AppProvider } from './context/AppContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import './index.css';
+
+// Wrapper component to handle authentication state
+function AppWithAuth() {
+  const { user } = useAuth();
+
+  // Show Login if user is not authenticated
+  if (!user) {
+    return <Login />;
+  }
+
+  // Show main app if user is authenticated
+  return <App />;
+}
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -14,9 +29,11 @@ const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
     <ThemeProvider>
-      <AppProvider>
-        <App />
-      </AppProvider>
+      <AuthProvider>
+        <AppProvider>
+          <AppWithAuth />
+        </AppProvider>
+      </AuthProvider>
     </ThemeProvider>
   </React.StrictMode>
 );
