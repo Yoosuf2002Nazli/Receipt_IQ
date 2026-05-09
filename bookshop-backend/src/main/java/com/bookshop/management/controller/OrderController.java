@@ -52,7 +52,6 @@ public class OrderController {
             }
 
             book.setStock(book.getStock() - quantity);
-            bookRepository.save(book);
 
             OrderItem item = new OrderItem();
             item.setOrder(order);
@@ -65,6 +64,7 @@ public class OrderController {
             total = total.add(item.getLineTotal());
         }
 
+        bookRepository.saveAll(cartItems.stream().map(CartItem::getBook).toList());
         order.setTotalAmount(total);
         BookOrder saved = orderRepository.save(order);
         cartItemRepository.deleteByUserId(userId);

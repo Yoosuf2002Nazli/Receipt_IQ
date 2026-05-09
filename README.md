@@ -26,7 +26,7 @@ backend/            # Existing legacy Node backend from original Receipt_IQ proj
 ### 1) Run backend (Spring Boot)
 
 ```bash
-cd /home/runner/work/Receipt_IQ/Receipt_IQ/bookshop-backend
+cd bookshop-backend
 mvn spring-boot:run
 ```
 
@@ -43,7 +43,7 @@ mvn spring-boot:run
 ### 2) Run frontend (PHP)
 
 ```bash
-cd /home/runner/work/Receipt_IQ/Receipt_IQ/bookshop-frontend
+cd bookshop-frontend
 php -S localhost:9000
 ```
 
@@ -61,7 +61,7 @@ php -S localhost:9000
 Import:
 
 ```text
-/home/runner/work/Receipt_IQ/Receipt_IQ/postman/bookshop-management-system.postman_collection.json
+postman/bookshop-management-system.postman_collection.json
 ```
 
 ---
