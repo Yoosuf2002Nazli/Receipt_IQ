@@ -35,6 +35,7 @@ $apiBase = getenv('BOOKSHOP_API_BASE') ?: 'http://localhost:8080/api';
             <button onclick="createCategory()">Add Category</button>
             <button onclick="loadCategories()">Refresh</button>
         </div>
+        <p id="categoryResult"></p>
         <ul id="categoryList"></ul>
     </section>
 
@@ -50,6 +51,7 @@ $apiBase = getenv('BOOKSHOP_API_BASE') ?: 'http://localhost:8080/api';
             <button onclick="createBook()">Add Book</button>
             <button onclick="loadBooks()">Refresh</button>
         </div>
+        <p id="bookResult"></p>
         <ul id="bookList"></ul>
     </section>
 

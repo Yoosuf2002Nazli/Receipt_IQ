@@ -33,7 +33,7 @@ async function registerUser() {
     });
     setText('authResult', `Registered user #${data.id}`);
   } catch (error) {
-    setText('authResult', error.message);
+    setText('categoryResult', error.message);
   }
 }
 
@@ -45,7 +45,7 @@ async function loginUser() {
     });
     setText('authResult', `Logged in as ${data.email}, token: ${data.token}`);
   } catch (error) {
-    setText('authResult', error.message);
+    setText('categoryResult', error.message);
   }
 }
 
@@ -60,7 +60,7 @@ async function loadCategories() {
       list.appendChild(li);
     });
   } catch (error) {
-    setText('authResult', error.message);
+    setText('bookResult', error.message);
   }
 }
 
@@ -72,7 +72,7 @@ async function createCategory() {
     });
     await loadCategories();
   } catch (error) {
-    setText('authResult', error.message);
+    setText('bookResult', error.message);
   }
 }
 

@@ -25,6 +25,8 @@ backend/            # Existing legacy Node backend from original Receipt_IQ proj
 
 ### 1) Run backend (Spring Boot)
 
+`BOOKSHOP_TOKEN_SECRET` is mandatory for backend startup.
+
 ```bash
 cd bookshop-backend
 mvn spring-boot:run

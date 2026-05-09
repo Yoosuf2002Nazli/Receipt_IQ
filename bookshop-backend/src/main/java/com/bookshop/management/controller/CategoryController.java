@@ -38,6 +38,11 @@ public class CategoryController {
     public Category updateCategory(@PathVariable Long id, @Valid @RequestBody BookDtos.UpsertCategoryRequest request) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Category not found"));
+        categoryRepository.findByNameIgnoreCase(request.name()).ifPresent(existing -> {
+            if (!existing.getId().equals(id)) {
+                throw new IllegalArgumentException("Category already exists");
+            }
+        });
         category.setName(request.name().trim());
         return categoryRepository.save(category);
     }
