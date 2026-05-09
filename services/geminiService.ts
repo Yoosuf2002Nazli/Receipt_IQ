@@ -1,53 +1,20 @@
-import { GoogleGenAI, Type } from "@google/genai";
-import { Category, Receipt } from "../types";
+import { Receipt } from "../types";
 
-const fileToGenerativePart = async (file: File) => {
-  const base64EncodedDataPromise = new Promise<string>((resolve) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      if (typeof reader.result === 'string') {
-        resolve(reader.result.split(',')[1]);
-      } else {
-        resolve('');
-      }
-    };
-    reader.readAsDataURL(file);
+export const analyzeReceipt = async (imageFile: File): Promise<Omit<Receipt, 'id' | 'type' | 'imageDataUrl'>> => {
+  const formData = new FormData();
+  formData.append('image', imageFile);
+
+  const response = await fetch('http://localhost:3001/api/analyze', {
+    method: 'POST',
+    body: formData,
   });
 
-  return {
-    inlineData: { data: await base64EncodedDataPromise, mimeType: file.type },
-  };
+  if (!response.ok) {
+    throw new Error('Failed to analyze receipt');
+  }
+
+  return response.json();
 };
-
-// We modify the return type to Omit the fields that are generated locally
-export const analyzeReceipt = async (imageFile: File): Promise<Omit<Receipt, 'id' | 'type' | 'imageDataUrl'>> => {
-    if (!process.env.API_KEY) {
-        throw new Error("API_KEY environment variable is not set.");
-    }
-    
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const modelName = 'gemini-2.5-flash';
-
-    const receiptSchema = {
-      type: Type.OBJECT,
-      properties: {
-        imageClarity: {
-          type: Type.STRING,
-          enum: ["clear", "unclear"],
-          description: "Assess the clarity of the receipt image. Is the text readable and the image well-lit? Choose 'clear' if yes, 'unclear' if no."
-        },
-        storeName: { type: Type.STRING, description: "The name of the store or vendor." },
-        date: { type: Type.STRING, description: "The date of the purchase in YYYY-MM-DD format." },
-        total: { type: Type.STRING, description: "The final total amount paid, including taxes." },
-        category: {
-            type: Type.STRING,
-            enum: Object.values(Category),
-            description: "Categorize the receipt based on its items."
-        },
-        items: {
-          type: Type.ARRAY,
-          description: "A list of all items purchased, including their name and price.",
-          items: {
             type: Type.OBJECT,
             properties: {
               name: { type: Type.STRING, description: "The name of the item." },

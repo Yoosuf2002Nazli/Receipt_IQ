@@ -4,7 +4,7 @@ import { getFirestore } from "firebase/firestore";
 
 // Firebase configuration
 const firebaseConfig = {
-    apiKey: "AIzaSyC8lF0gpT23tR2vdgUQRMgPvjmOMwl4NP4",
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
     authDomain: "receipt-iq-e08a1.firebaseapp.com",
     projectId: "receipt-iq-e08a1",
     storageBucket: "receipt-iq-e08a1.firebasestorage.app",
