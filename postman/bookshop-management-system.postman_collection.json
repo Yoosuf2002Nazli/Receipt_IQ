@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Bookshop Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Core APIs for Auth, Categories, Books, Cart, Orders, and Admin users"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    },
+    {
+      "key": "bookId",
+      "value": "1"
+    },
+    {
+      "key": "categoryId",
+      "value": "1"
+    },
+    {
+      "key": "cartItemId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"secret123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"secret123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {"name": "List Categories", "request": {"method": "GET", "url": "{{baseUrl}}/categories"}},
+        {"name": "Create Category", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/categories", "body": {"mode": "raw", "raw": "{\n  \"name\": \"Fiction\"\n}"}}}
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {"name": "List Books", "request": {"method": "GET", "url": "{{baseUrl}}/books"}},
+        {"name": "Create Book", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/books", "body": {"mode": "raw", "raw": "{\n  \"title\": \"Clean Code\",\n  \"author\": \"Robert C. Martin\",\n  \"isbn\": \"9780132350884\",\n  \"price\": 45.00,\n  \"stock\": 10,\n  \"categoryId\": {{categoryId}}\n}"}}}
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {"name": "Add to Cart", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/cart/items", "body": {"mode": "raw", "raw": "{\n  \"userId\": {{userId}},\n  \"bookId\": {{bookId}},\n  \"quantity\": 1\n}"}}},
+        {"name": "View Cart", "request": {"method": "GET", "url": "{{baseUrl}}/cart?userId={{userId}}"}}
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {"name": "Place Order", "request": {"method": "POST", "url": "{{baseUrl}}/orders/place?userId={{userId}}"}},
+        {"name": "My Orders", "request": {"method": "GET", "url": "{{baseUrl}}/orders?userId={{userId}}"}},
+        {"name": "All Orders (Admin)", "request": {"method": "GET", "url": "{{baseUrl}}/admin/orders"}}
+      ]
+    },
+    {
+      "name": "Admin Users",
+      "item": [
+        {"name": "List Users", "request": {"method": "GET", "url": "{{baseUrl}}/admin/users"}},
+        {"name": "Update User Role", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/admin/users/{{userId}}/role", "body": {"mode": "raw", "raw": "{\n  \"role\": \"ADMIN\"\n}"}}}
+      ]
+    }
+  ]
+}
