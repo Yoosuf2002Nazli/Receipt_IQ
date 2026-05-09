@@ -37,7 +37,14 @@ export SPRING_PROFILES_ACTIVE=mysql
 export BOOKSHOP_DB_URL='jdbc:mysql://localhost:3306/bookshop_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
 export BOOKSHOP_DB_USER='root'
 export BOOKSHOP_DB_PASSWORD='root'
+export BOOKSHOP_TOKEN_SECRET='replace-with-a-long-random-secret'
 mvn spring-boot:run
+```
+
+For local H2 mode (without MySQL), still set:
+
+```bash
+export BOOKSHOP_TOKEN_SECRET='replace-with-a-long-random-secret'
 ```
 
 ### 2) Run frontend (PHP)
@@ -54,6 +61,12 @@ If needed, point frontend to backend URL:
 ```bash
 export BOOKSHOP_API_BASE='http://localhost:8080/api'
 php -S localhost:9000
+```
+
+Optional CORS origins override for backend:
+
+```bash
+export BOOKSHOP_CORS_ALLOWED_ORIGINS='http://localhost:9000,http://127.0.0.1:9000,http://localhost:5173'
 ```
 
 ### 3) Test APIs in Postman

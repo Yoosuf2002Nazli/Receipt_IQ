@@ -5,6 +5,7 @@ import com.bookshop.management.model.AppUser;
 import com.bookshop.management.model.UserRole;
 import com.bookshop.management.repository.AppUserRepository;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,11 +21,15 @@ public class AuthController {
 
     private final AppUserRepository userRepository;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-    private static final String TOKEN_SECRET = System.getenv().getOrDefault("BOOKSHOP_TOKEN_SECRET", "change-this-bookshop-secret");
+    private final String tokenSecret;
     private static final long TOKEN_TTL_SECONDS = 60L * 60L * 24L;
 
-    public AuthController(AppUserRepository userRepository) {
+    public AuthController(AppUserRepository userRepository, @Value("${bookshop.token.secret}") String tokenSecret) {
         this.userRepository = userRepository;
+        if (tokenSecret == null || tokenSecret.isBlank()) {
+            throw new IllegalStateException("bookshop.token.secret must be configured");
+        }
+        this.tokenSecret = tokenSecret;
     }
 
     @PostMapping("/register")
@@ -66,7 +71,7 @@ public class AuthController {
                 user.getId(), user.getEmail(), user.getRole().name(), exp);
         String encodedPayload = Base64.getUrlEncoder().withoutPadding()
                 .encodeToString(payload.getBytes(StandardCharsets.UTF_8));
-        String signature = hmacSha256Hex(encodedPayload, TOKEN_SECRET);
+        String signature = hmacSha256Hex(encodedPayload, tokenSecret);
         return encodedPayload + "." + signature;
     }
 
