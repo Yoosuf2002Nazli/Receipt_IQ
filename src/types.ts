@@ -18,8 +18,9 @@ export interface Receipt {
     name: string;
     price: string;
   }[];
-  type: 'income' | 'expense';
+  imageClarity: string;
   category: Category;
+  type: 'income' | 'expense';
   imageDataUrl: string; // To store the image for gallery view
   calculatedTotal: string;
   totalMismatch: boolean;
