@@ -4,7 +4,7 @@ export const analyzeReceipt = async (imageFile: File): Promise<Omit<Receipt, 'id
   const formData = new FormData();
   formData.append('image', imageFile);
 
-  const response = await fetch('http://localhost:3001/api/analyze', {
+  const response = await fetch('http://localhost:3002/api/analyze', {
     method: 'POST',
     body: formData,
   });
